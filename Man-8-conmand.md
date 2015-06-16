@@ -64,18 +64,3 @@ Log messages are sent to standard-error until after the configuration file has b
 If the configuration file is modified while the daemon is running and a **pidfile** was not originally specified, the '**-k**' and '**-r**' options may be unable to identify the daemon process; consequently, the appropriate signal may need to be sent to the daemon manually.
 
 The number of consoles that can be simultaneously managed is limited by the maximum number of file descriptors a process can have open.  The daemon sets its "nofile" soft limit to the maximum/hard limit.  If you are encountering "too many open files" errors, you may need to increase the "nofile" hard limit.
-
-### Author ###
-
-Chris Dunlap \<cdunlap@llnl.gov\>
-
-### Copyright ###
-
-Copyright (C) 2007-2011 Lawrence Livermore National Security, LLC.  
-Copyright (C) 2001-2007 The Regents of the University of California.
-
-ConMan is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
-
-### See Also ###
-
-[[conman(1)|Man-1-conman]], [[conman.conf(5)|Man-5-conman.conf]].

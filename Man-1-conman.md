@@ -118,18 +118,3 @@ The following environment variables override the default settings.
 ### Security ###
 
 The client/server communications are not encrypted.
-
-### Author ###
-
-Chris Dunlap \<cdunlap@llnl.gov\>
-
-### Copyright ###
-
-Copyright (C) 2007-2011 Lawrence Livermore National Security, LLC.  
-Copyright (C) 2001-2007 The Regents of the University of California.
-
-ConMan is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
-
-### See Also ###
-
-[[conman.conf(5)|Man-5-conman.conf]], [[conmand(8)|Man-8-conmand]].

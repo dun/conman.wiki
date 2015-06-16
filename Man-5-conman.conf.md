@@ -184,18 +184,3 @@ Conversion specifiers within console log filenames are evaluated when the file i
 ### Files ###
 
 */etc/conman.conf*
-
-### Author ###
-
-Chris Dunlap \<cdunlap@llnl.gov\>
-
-### Copyright ###
-
-Copyright (C) 2007-2011 Lawrence Livermore National Security, LLC.  
-Copyright (C) 2001-2007 The Regents of the University of California.
-
-ConMan is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
-
-### See Also ###
-
-[[conman(1)|Man-1-conman]], [[conmand(8)|Man-8-conmand]].
