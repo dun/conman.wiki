@@ -139,7 +139,7 @@ This directive defines an individual console being managed by the daemon.  The *
 
 ### Conversion Specifications ###
 
-A conversion specifier is a two-character sequence beginning with a '`%`' character.  The second character in the sequence specifies the type of conversion to be applied.  The following specifiers are supported:
+A conversion specifier is a two-character sequence beginning with the percent (`%`) character.  The second character in the sequence specifies the type of conversion to be applied.  The following specifiers are supported:
 
 * **%N**  
   The console name (from the **name** string).
@@ -177,7 +177,7 @@ A conversion specifier is a two-character sequence beginning with a '`%`' charac
 * **%%**  
   A literal '%' character.
 
-The console name (**%N**) and device (**%D**) specifiers are "sanitized" in that non-printable characters and the forward-slash (/) character are replaced with underscores.
+The console name (**%N**) and device (**%D**) specifiers are "sanitized" in that non-printable characters and the forward-slash (`/`) character are replaced with underscores (`_`).
 
 Conversion specifiers within console log filenames are evaluated when the file is opened; this occurs when **conmand** first starts and whenever it receives a `SIGHUP`.
 
