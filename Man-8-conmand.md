@@ -30,6 +30,9 @@ conmand -- ConMan daemon
 * **-p** *port*  
   Specify the port on which **conmand** will listen for clients, overriding both the default port [`7890`] and the port specified in the configuration file.
 
+* **-P** *file*  
+  Specify the PID file for storing the daemon's PID, overriding the "`server pidfile`" directive in the configuration file.  _[Added in 0.2.8]_
+
 * **-q**  
   Displays the PID of the **conmand** process associated with the specified configuration if it appears active.  Returns 0 if the configuration appears active; otherwise, returns 1.
 
