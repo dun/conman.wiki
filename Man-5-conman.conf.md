@@ -31,7 +31,7 @@ These directives begin with the **server** keyword followed by one of the follow
   Specifies the file to which log messages are appended if the daemon is not running in the foreground.  This string undergoes conversion specifier expansion (cf., [Conversion Specifications](#conversion-specifications)) each time the file is opened.  If an absolute pathname is not given, the file's location is relative to either **logdir** (if defined) or the current working directory.  Intermediate directories will be created as needed.  The filename may optionally be followed by a comma and a minimum priority at which messages will be logged.  Refer to **syslog.conf(5)** for a list of priorities.  The default priority is **info**.  If this keyword is used in conjunction with the **syslog** keyword, messages will be sent to both locations.
 
 * **loopback** = ( **on** | **off** )  
-  Specifies whether the daemon will bind its socket to the loopback address, thereby only accepting local client connections directed to that address (`127.0.0.1`).  The default is `off`.
+  Specifies whether the daemon will bind its socket to the loopback address, thereby only accepting local client connections directed to that address (`127.0.0.1`).  The default is `on`.  _[Default changed in 0.2.8]_
 
 * **pidfile** = "*file*"  
   Specifies the file to which the daemon's PID is written.  Intermediate directories will be created as needed.  The use of a pidfile is recommended if you want to use the daemon's '**-k**', '**-q**', or '**-r**' options.
