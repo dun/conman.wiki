@@ -58,7 +58,7 @@ conmand -- ConMan daemon
 
 ### Security ###
 
-Connections to the server are not authenticated, and communications between client and server are not encrypted.  Until this is addressed in a future release, the recommendation is to bind the server's listen socket to the loopback address (by specifying "`server loopback=on` in conman.conf) and restrict access to the server host.
+Connections to the server are not authenticated, and communications between client and server are not encrypted.  Until this is addressed in a future release, the recommendation is to bind the server's listen socket to the loopback address (by specifying "`server loopback=on`" in conman.conf) and restrict access to the server host.
 
 ### Notes ###
 
