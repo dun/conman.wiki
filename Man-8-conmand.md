@@ -62,7 +62,7 @@ Connections to the server are not authenticated, and communications between clie
 
 ### Notes ###
 
-Log messages are sent to standard-error until after the configuration file has been read, at which time future messages are discarded unless either the **logfile** or **syslog** keyword has been specified (cf., [[conman.conf(5)|Man-5-conman.conf]]).
+Log messages are sent to standard-error until after the configuration file has been read, at which time future messages are discarded unless either the **logfile** or **syslog** keyword has been specified (cf., [conman.conf(5)](Man-5-conman.conf)).
 
 If the configuration file is modified while the daemon is running and a **pidfile** was not originally specified, the '**-k**' and '**-r**' options may be unable to identify the daemon process; consequently, the appropriate signal may need to be sent to the daemon manually.
 
