@@ -99,7 +99,7 @@ These directives begin with the **server** keyword followed by one of the follow
 
   * **L**:*privilege_level* - the string "`user`", "`op`", or "`admin`".
 
-  * **W**:*workaround_flag* - a string or integer for an IPMI workaround.  The following strings are recognized: "`authcap`", "`intel20`", "`supermicro20`", "`sun20`", "`opensesspriv`", "`integritycheckvalue`", "`solpayloadsize`", "`solport`", and "`solstatus`".  Refer to [ipmiconsole(8)](https://www.gnu.org/software/freeipmi/manpages/man8/ipmiconsole.8.html) for more information on these workarounds.  This substring may be repeated in order to specify multiple workarounds.
+  * **W**:*workaround_flag* - a string or integer for an IPMI workaround.  The following strings are recognized: "`authcap`", "`integritycheckvalue`", "`intel20`", "`nochecksumcheck`", "`opensesspriv`", "`serialalertsdeferred`", "`solchannelsupport`", "`solpacketseq`", "`solpayloadsize`", "`solport`", "`solstatus`", "`sun20`", "`supermicro20`", "`default`", and "`none`".  Refer to [ipmiconsole(8)](https://www.gnu.org/software/freeipmi/manpages/man8/ipmiconsole.8.html) for more information on these workarounds.  This substring may be repeated in order to specify multiple workarounds.
 
   Both the *password* and *K_g* values can be specified in either ASCII or hexadecimal; in the latter case, the string should begin with "0x" and contain at most 40 hexadecimal digits.  A *K_g* key entered in hexadecimal may contain embedded null characters, but any characters following the first null character in the *password* key will be ignored.
 
