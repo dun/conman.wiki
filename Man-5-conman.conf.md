@@ -141,41 +141,65 @@ This directive defines an individual console being managed by the daemon.  The *
 
 A conversion specifier is a two-character sequence beginning with the percent (`%`) character.  The second character in the sequence specifies the type of conversion to be applied.  The following specifiers are supported:
 
-* **%N**  
-  The console name (from the **name** string).
+* **%d**  
+  The day of the month as a 2-digit number (01-31).
 
 * **%D**  
   The console device basename (from the **dev** string), with leading directory components removed.
 
-* **%P**  
-  The daemon's process identifier.
+* **%g**  
+  The ISO 8601 week-based year as a 2-digit number without the century.  See **%V** for the corresponding ISO 8601 week number.  _[Added in 0.3.1]_
 
-* **%Y**  
-  The year as a 4-digit number with the century.
-
-* **%y**  
-  The year as a 2-digit number without the century.
-
-* **%m**  
-  The month as a 2-digit number (01-12).
-
-* **%d**  
-  The day of the month as a 2-digit number (01-31).
+* **%G**  
+  The ISO 8601 week-based year as a 4-digit number without the century.  See **%V** for the corresponding ISO 8601 week number.  _[Added in 0.3.1]_
 
 * **%H**  
   The hour as a 2-digit number using a 24-hour clock (00-23).
 
+* **%j**  
+  The day of the year as a 3-digit number (001-366).  _[Added in 0.3.1]_
+
+* **%m**  
+  The month as a 2-digit number (01-12).
+
 * **%M**  
   The minute as a 2-digit number (00-59).
 
-* **%S**  
-  The seconds as a 2-digit number (00-61).
+* **%N**  
+  The console name (from the **name** string).
+
+* **%P**  
+  The daemon's process ID.
 
 * **%s**  
-  The number of seconds since the Epoch.
+  The number of seconds since the Epoch (1970-01-01 00:00:00 UTC).
+
+* **%S**  
+  The second as a 2-digit number (00-60).  (The range is up to 60 to allow for occasional leap seconds.)
+
+* **%u**  
+  The day of the week as a number (1-7), with Monday being 1.  See also **%w**.  _[Added in 0.3.1]_
+
+* **%U**  
+  The week number as a 2-digit number (00-53), starting with the first Sunday of the year as the first day of week 01; previous days in the new year are in week 00.  See also **%V** and **%W**.  _[Added in 0.3.1]_
+
+* **%V**  
+  The ISO 8601 week number (01-53).  Weeks start on a Monday.  Week 01 is the first week where four or more days fall within the new year.  When the first calendar week has fewer than four days, it is counted as the last week of the previous year.  See **%g** or **%G** for the corresponding ISO 8601 week-based year.  _[Added in 0.3.1]_
+
+* **%w**  
+  The day of the week as a number (0-6), with Sunday being 0.  See also **%u**.  _[Added in 0.3.1]_
+
+* **%W**  
+  The week number as a 2-digit number (00-53), starting with the first Monday of the year as the first day of week 01; previous days in the new year are in week 00.  See also **%U** and **%V**.  _[Added in 0.3.1]_
+
+* **%y**  
+  The year as a 2-digit number without the century.
+
+* **%Y**  
+  The year as a 4-digit number with the century.
 
 * **%%**  
-  A literal '%' character.
+  A single '%' character.
 
 The console name (**%N**) and device (**%D**) specifiers are "sanitized" in that non-printable characters and the forward-slash (`/`) character are replaced with underscores (`_`).
 
