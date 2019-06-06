@@ -28,7 +28,7 @@ These directives begin with the **server** keyword followed by one of the follow
   Specifies a directory prefix for log files that are not defined via an absolute pathname.  This affects the **server logfile**, **global log**, and **console log** directives.
 
 * **logfile** = "*file*[,*priority*]"  
-  Specifies the file to which log messages are appended if the daemon is not running in the foreground.  This string undergoes conversion specifier expansion (cf., [Conversion Specifications](#conversion-specifications)) each time the file is opened.  If an absolute pathname is not given, the file's location is relative to either **logdir** (if defined) or the current working directory.  Intermediate directories will be created as needed.  The filename may optionally be followed by a comma and a minimum priority at which messages will be logged.  Refer to **syslog.conf(5)** for a list of priorities.  The default priority is **info**.  If this keyword is used in conjunction with the **syslog** keyword, messages will be sent to both locations.
+  Specifies the file to which log messages are appended if the daemon is not running in the foreground.  This string undergoes conversion specifier expansion (see [Conversion Specifications](#conversion-specifications)) each time the file is opened.  If an absolute pathname is not given, the file's location is relative to either **logdir** (if defined) or the current working directory.  Intermediate directories will be created as needed.  The filename may optionally be followed by a comma and a minimum priority at which messages will be logged.  Refer to **syslog.conf(5)** for a list of priorities.  The default priority is **info**.  If this keyword is used in conjunction with the **syslog** keyword, messages will be sent to both locations.
 
 * **loopback** = ( **on** | **off** )  
   Specifies whether the daemon will bind its socket to the loopback address, thereby only accepting local client connections directed to that address (`127.0.0.1`).  The default is `on`.  _[Default changed in 0.2.8]_
@@ -40,7 +40,7 @@ These directives begin with the **server** keyword followed by one of the follow
   Specifies the port on which the daemon will listen for client connections.
 
 * **resetcmd** = "*string*"  
-  Specifies a command string to be invoked by a subshell upon receipt of the client's "reset" escape.  Multiple commands within a string may be separated with semicolons.  This string undergoes conversion specifier expansion (cf., [Conversion Specifications](#conversion-specifications)) and will be invoked multiple times if the client is connected to multiple consoles.
+  Specifies a command string to be invoked by a subshell upon receipt of the client's "reset" escape.  Multiple commands within a string may be separated with semicolons.  This string undergoes conversion specifier expansion (see [Conversion Specifications](#conversion-specifications)) and will be invoked multiple times if the client is connected to multiple consoles.
 
 * **syslog** = "*facility*"  
   Specifies that log messages are to be sent to the system logger (**syslogd**) at the given facility.  Refer to **syslog.conf(5)** for a list of facilities.  If this keyword is used in conjunction with the **logfile** keyword, messages will be sent to both locations.
@@ -56,7 +56,7 @@ These directives begin with the **server** keyword followed by one of the follow
   These directives begin with the **global** keyword followed by one of the following key/value pairs:
 
 * **log** = "*file*"  
-  Specifies the default log file to use for each **console** directive.  This string undergoes conversion specifier expansion (cf., [Conversion Specifications](#conversion-specifications)) each time the file is opened; it must contain either '**%N**' or '**%D**'.  If an absolute pathname is not given, the file's location is relative to either **logdir** (if defined) or the current working directory.  Intermediate directories will be created as needed.
+  Specifies the default log file to use for each **console** directive.  This string undergoes conversion specifier expansion (see [Conversion Specifications](#conversion-specifications)) each time the file is opened; it must contain either '**%N**' or '**%D**'.  If an absolute pathname is not given, the file's location is relative to either **logdir** (if defined) or the current working directory.  Intermediate directories will be created as needed.
 
 * **logopts** = "( **lock** | **nolock** ),( **sanitize** | **nosanitize** ),( **timestamp** | **notimestamp** )"  
   Specifies global options for the console log files.  These options can be overridden on a per-console basis by specifying the **console logopts** keyword.  Note that options affecting the output of the console's logfile also affect the output of the console's log-replay escape.  The valid **logopts** include the following:
@@ -126,16 +126,16 @@ This directive defines an individual console being managed by the daemon.  The *
   The '**%N**' character sequence will be replaced by the console name.
 
 * **log** = "*file*"  
-  Specifies the file where console output is logged.  This string undergoes conversion specifier expansion (cf., [Conversion Specifications](#conversion-specifications)) each time the file is opened.  If an absolute pathname is not given, the file's location is relative to either **logdir** (if defined) or the current working directory.  Intermediate directories will be created as needed.  An empty log string (`log=""`) disables logging, overriding the **global log** name.
+  Specifies the file where console output is logged.  This string undergoes conversion specifier expansion (see [Conversion Specifications](#conversion-specifications)) each time the file is opened.  If an absolute pathname is not given, the file's location is relative to either **logdir** (if defined) or the current working directory.  Intermediate directories will be created as needed.  An empty log string (`log=""`) disables logging, overriding the **global log** name.
 
 * **logopts** = "*string*"  
-  This keyword is optional (cf., [Global Directives](#Global_Directives.md)).
+  This keyword is optional (see [Global Directives](#Global_Directives.md)).
 
 * **seropts** = "*string*"  
-  This keyword is optional (cf., [Global Directives](#Global_Directives.md)).
+  This keyword is optional (see [Global Directives](#Global_Directives.md)).
 
 * **ipmiopts** = "*string*"  
-  This keyword is optional (cf., [Global Directives](#Global_Directives.md)).
+  This keyword is optional (see [Global Directives](#Global_Directives.md)).
 
 ### Conversion Specifications ###
 
