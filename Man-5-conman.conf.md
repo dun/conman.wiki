@@ -151,7 +151,7 @@ A conversion specifier is a two-character sequence beginning with the percent (`
   The ISO 8601 week-based year as a 2-digit number without the century.  See **%V** for the corresponding ISO 8601 week number.  _[Added in 0.3.1]_
 
 * **%G**  
-  The ISO 8601 week-based year as a 4-digit number without the century.  See **%V** for the corresponding ISO 8601 week number.  _[Added in 0.3.1]_
+  The ISO 8601 week-based year as a 4-digit number with the century.  See **%V** for the corresponding ISO 8601 week number.  _[Added in 0.3.1]_
 
 * **%H**  
   The hour as a 2-digit number using a 24-hour clock (00-23).
