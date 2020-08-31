@@ -8,7 +8,7 @@ ConMan will need to support increased scalability for upcoming clusters. Current
 
 * Inability to add/remove/edit consoles without restarting conmand (see [#13](../issues/13)). Starting the daemon causes a burst of network activity as connections are established. This is problematic when managing a large number of consoles since CPU cycles are wasted traversing the console list responding to `poll()` events. Furthermore, requiring the daemon to be restarted in order to add/remove/edit consoles will likely result in console messages being dropped while connections are re-established.
 
-* Use of IPv4 only. While the use of IPv4-only connections is not expected to be directly impacting performance, the lack of IPv6 support limits usability by sites requiring IPv6 addressing.
+* IPv4 only. While the use of IPv4-only connections is not expected to be directly impacting performance, the lack of IPv6 support limits usability by sites requiring IPv6 addressing.
 
 * Outdated client/server protocol. The current protocol is largely unchanged since its inception. It is not particularly efficient. Queries for a list of matching consoles are limited by a maximum buffer size (currently 128KB; see `MAX_SOCK_LINE`). Furthermore, the protocol is not encrypted and not easily extensible.
 
@@ -16,6 +16,6 @@ ConMan will need to support increased scalability for upcoming clusters. Current
 
 * Centralized daemon. Each conmand process is a standalone server managing all client connections. A decentralized or hierarchical model may be necessary for increased scalability.
 
-* The console object utilizes a fixed-sized static buffer (currently 16KB; see `OBJ_BUF_SIZE`). As the number of consoles increases, it would be advantageous to use a dynamically-sized buffer to reduce overall memory usage, or at least allow the buffer size to be specified in the configuration file.
+* Fixed-sized static console object buffer (currently 16KB; see `OBJ_BUF_SIZE`). As the number of consoles increases, it would be advantageous to use a dynamically-sized buffer to reduce overall memory usage, or at least allow the buffer size to be specified in the configuration file.
 
 * Much of the event processing is based on the underlying object type and controlled by `if` or `case` statements. A small performance gain might be achieved by switching to function pointers for common object operations. This would also make the code more understandable and maintainable.
