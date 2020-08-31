@@ -12,7 +12,7 @@ ConMan will need to support increased scalability for upcoming clusters. Current
 
 * Outdated client/server protocol. The current protocol is largely unchanged since its inception. It is not particularly efficient. Queries for a list of matching consoles are limited by a maximum buffer size (currently 128KB; see `MAX_SOCK_LINE`). Furthermore, the protocol is not encrypted and not easily extensible.
 
-* Singly-threaded event loop. `mux_io()` is a singly-threaded non-blocking I/O event loop. As such, it is largely unable to take advantage of increasing core/processor counts. However, consoles using FreeIPMI are able to benefit from increasing parallelism since `libipmiconsole` manages its own thread pool. Multi-threaded support may be necessary for increased scalability.
+* Single-threaded event loop. `mux_io()` is a single-threaded non-blocking I/O event loop. As such, it is largely unable to take advantage of increasing core/processor counts. However, consoles using FreeIPMI are able to benefit from increasing parallelism since `libipmiconsole` manages its own thread pool. Multi-threaded support may be necessary for increased scalability.
 
 * Centralized daemon. Each conmand process is a standalone server managing all client connections. A decentralized or hierarchical model may be necessary for increased scalability.
 
