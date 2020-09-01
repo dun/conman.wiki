@@ -10,7 +10,7 @@ ConMan will need to support increased scalability for upcoming clusters. Current
 
 * IPv4 only. While the use of IPv4-only connections is not expected to be directly impacting performance, the lack of IPv6 support limits usability by sites requiring IPv6 addressing.
 
-* Outdated client/server protocol. The current protocol is largely unchanged since its inception. It is not particularly efficient. Queries for a list of matching consoles are limited by a maximum buffer size (currently 128KB; see `MAX_SOCK_LINE`). Furthermore, the protocol is not encrypted and not easily extensible.
+* Outdated client/server protocol. The current protocol is largely unchanged since its inception. It is not particularly efficient. Queries for a list of matching consoles are limited by a maximum buffer size (currently 128KB; see `MAX_SOCK_LINE`). Furthermore, the protocol is not encrypted and not easily extended.
 
 * Single-threaded event loop. `mux_io()` is a single-threaded non-blocking I/O event loop. As such, it is largely unable to take advantage of increasing core/processor counts. However, consoles using FreeIPMI are able to benefit from increasing parallelism since `libipmiconsole` manages its own thread pool. Multi-threaded support may be necessary for increased scalability.
 
