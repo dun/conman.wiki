@@ -4,6 +4,8 @@ ConMan will need to support increased scalability for upcoming clusters. Current
 
 * Use of a singly-linked list to manage console objects. While this was acceptable with `select()` and later `poll()`, it will limit any performance gains from replacing `poll()`. This should be replaced with a tree-based data structure providing efficient random access to a given console object.
 
+* Use of a sorted singly-linked list to manage timers resulting in O(n) for insertions and deletions (although dispatch is only O(1)). This should be replaced with a heap data structure which would have O(log n) for insertion, deletion, and dispatch. Another possibility would be hashed timing wheels [Varghese and Lauck 1996] which can be as efficient as O(1) for insertion, deletion, and dispatch.
+
 * Use of Expect to support SSH connections. Each console connected in this manner requires an additional two processes: one for Expect and another for ssh. While previous testing on MCR showed acceptable performance for ~1280 consoles using Expect to drive a telnet process, increasing process counts are expected to impact scalability (or at the very least, clutter the `ps` listing). Investigate [libssh](https://www.libssh.org/) and [libssh2](https://www.libssh2.org/).
 
 * Inability to add/remove/edit consoles without restarting conmand (see [#13](../issues/13)). Starting the daemon causes a burst of network activity as connections are established. This is problematic when managing a large number of consoles since CPU cycles are wasted traversing the console list to process `poll()` events. Furthermore, requiring the daemon to be restarted in order to add/remove/edit consoles will likely result in console messages being dropped while connections are re-established.
