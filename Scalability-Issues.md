@@ -2,7 +2,7 @@ ConMan will need to support increased scalability for upcoming clusters. Current
 
 * Use of `poll()` in the `mux_io()` event loop (see [Reactor pattern](https://en.wikipedia.org/wiki/Reactor_pattern)). This should be replaced with `epoll()`; but since that is Linux-specific, investigate event-notification libraries such as [libevent](https://libevent.org/), [libuv](https://libuv.org/), [libev](http://software.schmorp.de/pkg/libev.html), and [libeio](http://software.schmorp.de/pkg/libeio.html).
 
-* Use of a singly-linked list to manage console objects. While this was acceptable with `select()` and later `poll()`, it will limit any performance gains from replacing `poll()`. This should be replaced with a tree-based data structure providing efficient random access to a given console object.
+* Use of a singly-linked list to manage console objects. While this was acceptable with `select()` and later `poll()`, it will limit any performance gains from replacing `poll()`. This also negatively impacts performance at startup when checking for duplicate console names during object creation. The objects list should be replaced with a tree-based data structure providing efficient random access.
 
 * Use of a sorted singly-linked list to manage timers resulting in O(n) for insertions and deletions (although dispatch is only O(1)). This should be replaced with a heap data structure which would have O(log n) for insertion, deletion, and dispatch. Another possibility would be hashed timing wheels [Varghese and Lauck 1996] which can be as efficient as O(1) for insertion, deletion, and dispatch.
 
